@@ -116,97 +116,33 @@ const CinematicScrub = ({ onEnter }) => {
 
         <div className="scrub-vignette" />
 
-        {/* SECTION 1 — Exterior (minimal — video already has the LEGO MUSEUM text) */}
-        <div
-          className="scrub-overlay overlay-exterior"
-          style={{
-            opacity: exteriorOpacity,
-            pointerEvents: exteriorOpacity > 0.3 ? "auto" : "none",
-          }}
-        >
-          <span className="frame-label">FRAME 01 · EXTERIOR</span>
-          <h2 className="exterior-h2">
-            STEP INSIDE
-            <br /> THE EXHIBITION
-          </h2>
-          <span className="accent-line" />
-          <p>
-            A scroll-driven walkthrough of my work,
-            <br /> framed like exhibits in a quiet gallery.
-          </p>
-          <button
-            onClick={() => {
-              const wrap = wrapperRef.current;
-              if (!wrap) return;
-              window.scrollTo({
-                top:
-                  wrap.offsetTop + wrap.offsetHeight - window.innerHeight,
-                behavior: "smooth",
-              });
+        {/* CTA reveal at the very end — only appears when fully inside */}
+        {interiorOpacity > 0.02 && (
+          <div
+            className="scrub-overlay overlay-interior"
+            style={{
+              opacity: interiorOpacity,
+              pointerEvents: interiorOpacity > 0.3 ? "auto" : "none",
             }}
-            className="scroll-pill"
-            aria-label="Scroll to enter the museum"
           >
-            <span className="scroll-pill-brick" aria-hidden="true">
-              <span /> <span /> <span /> <span />
-            </span>
-            <span className="scroll-pill-text">
-              <strong>SCROLL TO ENTER</strong>
-              <em>The exhibit awaits</em>
-            </span>
-            <ArrowDown size={16} className="scroll-pill-arrow" />
-          </button>
-        </div>
-
-        {/* SECTION 2 — Transition */}
-        <div
-          className="scrub-overlay overlay-transition"
-          style={{
-            opacity: transitionOpacity,
-            pointerEvents: transitionOpacity > 0.3 ? "auto" : "none",
-          }}
-        >
-          <span className="frame-label">FRAME 02</span>
-          <h2 className="transition-h2">
-            ENTRY
-            <br /> TRANSITION
-          </h2>
-          <span className="accent-line" />
-          <p>The door opens. A new experience begins.</p>
-        </div>
-
-        {/* SECTION 3 — Interior reveal */}
-        <div
-          className="scrub-overlay overlay-interior"
-          style={{
-            opacity: interiorOpacity,
-            pointerEvents: interiorOpacity > 0.3 ? "auto" : "none",
-          }}
-        >
-          <span className="frame-label">FRAME 03</span>
-          <h2 className="interior-h2">
-            INSIDE
-            <br /> THE GALLERY
-          </h2>
-          <span className="accent-line" />
-          <p>Six exhibits await. Keep scrolling to explore.</p>
-          <button onClick={onEnter} className="scroll-pill scroll-pill-warm">
-            <span className="scroll-pill-brick" aria-hidden="true">
-              <span /> <span /> <span /> <span />
-            </span>
-            <span className="scroll-pill-text">
-              <strong>EXPLORE EXHIBITS</strong>
-              <em>Begin the tour</em>
-            </span>
-            <ArrowDown size={16} className="scroll-pill-arrow" />
-          </button>
-        </div>
+            <button onClick={onEnter} className="scroll-pill scroll-pill-warm">
+              <span className="scroll-pill-brick" aria-hidden="true">
+                <span /> <span /> <span /> <span />
+              </span>
+              <span className="scroll-pill-text">
+                <strong>EXPLORE EXHIBITS</strong>
+                <em>Begin the tour</em>
+              </span>
+              <ArrowDown size={16} className="scroll-pill-arrow" />
+            </button>
+          </div>
+        )}
 
         {/* Persistent bottom hint + progress */}
         <div className="scrub-bottom-hint">
           <div className="scrub-bottom-inner">
             <Mouse size={16} />
-            <span>SCROLL TO ENTER THE MUSEUM</span>
+            <span>SCROLL TO ENTER</span>
           </div>
           <div
             className="scrub-progress"

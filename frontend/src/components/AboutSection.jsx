@@ -13,7 +13,6 @@ const AboutSection = () => {
     <section id="about" className="about-section">
       <div className="about-inner">
         <div className="about-copy">
-          <span className="frame-label">FRAME 04</span>
           <h2>
             ABOUT THE
             <br />

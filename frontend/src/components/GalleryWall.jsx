@@ -60,8 +60,7 @@ const GalleryWall = ({ onOpenProject }) => {
     return (
       <section id="cases" className="gallery-mobile">
         <div className="gallery-mobile-head">
-          <span className="frame-label">FRAME 03</span>
-          <h2>FIRST WALL</h2>
+          <h2>CASE STUDIES</h2>
           <span className="accent-line" />
           <p>Each exhibit represents a project I&apos;ve worked on with purpose and impact.</p>
         </div>
@@ -95,10 +94,8 @@ const GalleryWall = ({ onOpenProject }) => {
     >
       <div ref={stickyRef} className="gallery-sticky">
         <div className="gallery-sidebar">
-          <span className="frame-label">FRAME 03</span>
           <h2>
-            FIRST WALL
-            <span className="sub">SINGLE FOCUS</span>
+            CASE STUDIES
           </h2>
           <span className="accent-line" />
           <p>

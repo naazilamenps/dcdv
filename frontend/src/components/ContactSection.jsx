@@ -25,7 +25,6 @@ const ContactSection = () => {
     <section id="contact" className="contact-section">
       <div className="contact-inner">
         <div className="contact-copy">
-          <span className="frame-label">FRAME 06</span>
           <h2>
             LET&apos;S
             <br />
