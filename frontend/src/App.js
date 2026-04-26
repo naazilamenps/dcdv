@@ -2,7 +2,6 @@ import React, { useState, useCallback, useEffect } from "react";
 import "./App.css";
 import Header from "./components/Header";
 import CinematicScrub from "./components/CinematicScrub";
-import GalleryWall from "./components/GalleryWall";
 import ProjectModal from "./components/ProjectModal";
 import AboutSection from "./components/AboutSection";
 import ContactSection from "./components/ContactSection";
@@ -21,7 +20,7 @@ function App() {
   // Active section detection
   useEffect(() => {
     const onScroll = () => {
-      const sections = ["home", "about", "cases", "contact"];
+      const sections = ["home", "about", "contact"];
       let current = "home";
       for (const id of sections) {
         const sec = document.getElementById(id);
@@ -42,8 +41,7 @@ function App() {
   return (
     <div className="App">
       <Header active={active} onNavigate={handleNavigate} />
-      <CinematicScrub onEnter={() => handleNavigate("cases")} />
-      <GalleryWall onOpenProject={(p) => setOpenProject(p)} />
+      <CinematicScrub onOpenProject={(p) => setOpenProject(p)} />
       <AboutSection />
       <ContactSection />
       <ProjectModal project={openProject} onClose={() => setOpenProject(null)} />
